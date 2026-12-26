@@ -21,6 +21,38 @@ This repository is a **showcase**. It holds screenshots and a feature overview, 
 | **Financial** | Invoices with a day/upcoming/overdue calendar, multi-currency totals (JOD / SAR), per-project account statements showing invoiced vs. outstanding, financial plans and assets. |
 | **Company** | Secure pre-qualification library (company papers, profile, CVs, org charts, templates, certifications) served through short-lived protected links, plus an organization chart. |
 
+## Tech stack
+
+A full-stack web application. Next.js (React and TypeScript) serves both the screens and the server logic, and talks to a PostgreSQL database. There is no separate back-end service.
+
+### Front end
+
+| | |
+|---|---|
+| **Framework** | Next.js 16, React 19, TypeScript |
+| **Styling and UI** | Tailwind CSS 4, shadcn/ui and Base UI components, Lucide icons |
+| **Forms and data** | React Hook Form with Zod validation, TanStack Query |
+| **Internationalization** | next-intl for English and Arabic, including right-to-left layout |
+| **Visuals** | React Flow with dagre for the org chart, next-themes for dark mode |
+
+### Back end and database
+
+| | |
+|---|---|
+| **Server** | Next.js server actions and API routes |
+| **Database** | PostgreSQL through the `pg` driver, with a small in-house query layer |
+| **Access control** | Enforced in the database itself through row-level security and admin-only functions |
+| **Schema** | Ordered SQL migration files, applied automatically by the release script |
+| **Authentication** | Custom sessions stored in the database |
+
+### Documents and files
+
+| | |
+|---|---|
+| **PDF** | `@react-pdf/renderer` for invoices and account statements, `jspdf` for some exports |
+| **Excel** | `exceljs` for reading and writing spreadsheets, such as budget import and bid exports |
+| **Images** | `html-to-image` for image exports |
+
 ## Screenshots
 
 ### Dashboard
